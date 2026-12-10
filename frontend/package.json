@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:prefix": "vite build",
     "preview": "vite preview",
+    "serve:release": "node server.mjs",
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {

@@ -1,3 +1,44 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>现场简报编辑台</title></head>
-<body><nav><a href="/">返回工作台</a></nav><main><h1>现场简报编辑台</h1><label>简报正文<textarea id="draft"></textarea></label><button id="save">保存简报</button><article id="published" aria-label="已发布简报"></article></main><script type="module" src="./desk.js"></script></body></html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>现场简报编辑台</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='teal'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <script>
+      /*
+       * 根路径旧简报书签兼容引导（与 src/legacy-redirect.ts 同一套映射）。
+       * %BASE_URL% 由 Vite 在构建时替换为实际部署前缀（默认 /review-release/）。
+       */
+      (function () {
+        var BASE = '%BASE_URL%';
+        function normalizePrefix(base) {
+          if (!base) return '/';
+          var prefix = base.charAt(0) === '/' ? base : '/' + base;
+          if (prefix !== '/' && prefix.charAt(prefix.length - 1) !== '/') prefix += '/';
+          return prefix;
+        }
+        var prefix = normalizePrefix(BASE);
+        var path = window.location.pathname;
+        if (prefix !== '/' && path === prefix.slice(0, -1)) {
+          window.location.replace(prefix + window.location.search + window.location.hash);
+          return;
+        }
+        if (prefix === '/' || path.indexOf(prefix) === 0) return;
+        var suffix = path.charAt(0) === '/' ? path.slice(1) : path;
+        if (suffix === 'index.html') suffix = '';
+        window.location.replace(prefix + suffix + window.location.search + window.location.hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <nav><a href="./">返回工作台</a></nav>
+    <main>
+      <h1>现场简报编辑台</h1>
+      <label>简报正文<textarea id="draft"></textarea></label>
+      <button id="save">保存简报</button>
+      <article id="published" aria-label="已发布简报"></article>
+    </main>
+    <script type="module" src="./desk.js"></script>
+  </body>
+</html>

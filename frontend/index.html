@@ -4,8 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>构建溯源审查台</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='teal'/><path d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+    <script>
+      /*
+       * 根路径旧书签兼容引导（与 src/legacy-redirect.ts 同一套映射）。
+       * %BASE_URL% 由 Vite 在构建时替换为实际部署前缀（默认 /review-release/）。
+       * 这段脚本在业务模块之前执行：旧根地址只做一次 location.replace 跳到前缀下的
+       * 等价模块，避免旧文档重复装载入口脚本，也不会在工作台与简报之间来回跳转。
+       */
+      (function () {
+        var BASE = '%BASE_URL%';
+        function normalizePrefix(base) {
+          if (!base) return '/';
+          var prefix = base.charAt(0) === '/' ? base : '/' + base;
+          if (prefix !== '/' && prefix.charAt(prefix.length - 1) !== '/') prefix += '/';
+          return prefix;
+        }
+        var prefix = normalizePrefix(BASE);
+        var path = window.location.pathname;
+        if (prefix !== '/' && path === prefix.slice(0, -1)) {
+          window.location.replace(prefix + window.location.search + window.location.hash);
+          return;
+        }
+        if (prefix === '/' || path.indexOf(prefix) === 0) return;
+        var suffix = path.charAt(0) === '/' ? path.slice(1) : path;
+        if (suffix === 'index.html') suffix = '';
+        window.location.replace(prefix + suffix + window.location.search + window.location.hash);
+      })();
+    </script>
   </head>
-  <body><nav><a href="/desk.html">编辑现场简报</a></nav>
+  <body><nav><a href="desk.html">编辑现场简报</a></nav>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
